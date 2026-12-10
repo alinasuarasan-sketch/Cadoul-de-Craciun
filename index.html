@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scrisoare pentru Moșul | OPEN MINDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-purple: #512fba;
+      --brand-purple-hover: #3f2299;
+      --brand-purple-soft: #efeafd;
+      --christmas-green: #123f2a;
+      --christmas-green-dark: #0d2f1f;
+      --christmas-red: #c92a2a;
+      --christmas-gold: #e09f1f;
+      --pure-white: #ffffff;
+      --text-dark: #18261f;
+      --text-muted: #52635a;
+      --border-light: #e4ebe7;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--pure-white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .heading-font {
+      font-family: 'Baloo 2', cursive;
+      line-height: 1.18;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      background-color: var(--christmas-green);
+      color: var(--pure-white);
+      padding: 64px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-tag {
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-bottom: 14px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--brand-purple);
+      color: var(--pure-white);
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: var(--pure-white);
+    }
+
+    .hero-lead {
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+
+    .hero-lead strong {
+      color: #ffd670;
+      font-weight: 800;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 44px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: var(--radius-pill);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-purple {
+      background-color: var(--brand-purple);
+      color: var(--pure-white);
+    }
+
+    .btn-purple:hover {
+      background-color: var(--brand-purple-hover);
+    }
+
+    .btn-white {
+      background-color: var(--pure-white);
+      color: var(--christmas-green);
+    }
+
+    .btn-white:hover {
+      background-color: #f2f5f3;
+    }
+
+    /* Progress Box */
+    .progress-card {
+      width: 100%;
+      max-width: 580px;
+      background-color: var(--pure-white);
+      color: var(--text-dark);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      text-align: left;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .progress-main {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--christmas-green);
+    }
+
+    .progress-remaining {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--brand-purple);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background-color: #ebf0ed;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--brand-purple);
+      border-radius: var(--radius-pill);
+      width: 19.6%;
+      transition: width 0.5s ease;
+    }
+
+    /* Decorative Floating Assets */
+    .decor-asset {
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-globe-left {
+      position: absolute;
+      top: 28px;
+      left: max(16px, calc(50% - 560px));
+      width: 125px;
+      height: auto;
+      transform: rotate(-8deg);
+      z-index: 1;
+    }
+
+    .hero-candy-right {
+      position: absolute;
+      bottom: 34px;
+      right: max(16px, calc(50% - 560px));
+      width: 115px;
+      height: auto;
+      transform: rotate(10deg);
+      z-index: 1;
+    }
+
+    @media (max-width: 980px) {
+      .hero-globe-left {
+        width: 82px;
+        top: 16px;
+        left: 12px;
+        opacity: 0.9;
+      }
+      .hero-candy-right {
+        width: 76px;
+        bottom: 16px;
+        right: 12px;
+        opacity: 0.9;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-globe-left,
+      .hero-candy-right {
+        display: none;
+      }
+    }
+
+    /* ================= LETTERS / ORNAMENTS SECTION ================= */
+    .letters-section {
+      background-color: var(--pure-white);
+      padding: 84px 0;
+    }
+
+    .section-header {
+      max-width: 700px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      color: var(--christmas-green);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+    }
+
+    .update-notice {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 16px;
+      background-color: var(--brand-purple-soft);
+      color: var(--brand-purple);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Filters & Legend */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-light);
+      background-color: var(--pure-white);
+      color: var(--text-dark);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--brand-purple);
+    }
+
+    .filter-btn.active {
+      background-color: var(--brand-purple);
+      border-color: var(--brand-purple);
+      color: var(--pure-white);
+    }
+
+    .legend-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Ornaments Grid */
+    .ornaments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 24px 18px;
+      justify-items: center;
+      padding: 12px 0;
+    }
+
+    .ornament-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px;
+      transition: transform 0.22s ease;
+      transform-origin: top center;
+    }
+
+    .ornament-btn:hover {
+      transform: rotate(5deg) translateY(-3px);
+    }
+
+    .ornament-btn:focus-visible {
+      outline: 3px solid var(--brand-purple);
+      border-radius: 14px;
+    }
+
+    .ornament-ring {
+      width: 12px;
+      height: 9px;
+      border: 2.5px solid #d49b27;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      margin-bottom: -1px;
+    }
+
+    .ornament-cap {
+      width: 20px;
+      height: 9px;
+      background-color: #d49b27;
+      border-radius: 3px 3px 1px 1px;
+      margin-bottom: -3px;
+      z-index: 2;
+    }
+
+    .ornament-ball {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--pure-white);
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: 1.25rem;
+      position: relative;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .ornament-ball::before {
+      content: '';
+      position: absolute;
+      top: 11px;
+      left: 13px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .ornament-ball.color-red {
+      background-color: var(--christmas-red);
+    }
+
+    .ornament-ball.color-purple {
+      background-color: var(--brand-purple);
+    }
+
+    .ornament-ball.color-green {
+      background-color: var(--christmas-green);
+    }
+
+    .ornament-ball.fulfilled {
+      background-color: var(--christmas-gold);
+      color: var(--pure-white);
+    }
+
+    .ornament-star {
+      font-size: 0.72rem;
+      line-height: 1;
+      margin-top: -2px;
+    }
+
+    .ornament-status-label {
+      margin-top: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .ornament-btn.is-fulfilled .ornament-status-label {
+      color: #b07809;
+    }
+
+    /* ================= DONATION SECTION ================= */
+    .donate-section {
+      background-color: var(--christmas-green);
+      color: var(--pure-white);
+      padding: 84px 0;
+      position: relative;
+    }
+
+    .donate-header-wrap {
+      max-width: 720px;
+      margin: 0 auto 48px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .donate-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .donate-inline-icon {
+      width: 56px;
+      height: auto;
+      flex-shrink: 0;
+    }
+
+    .donate-header-wrap h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      color: var(--pure-white);
+    }
+
+    .donate-header-wrap p {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 860px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .donate-card {
+      background-color: var(--pure-white);
+      color: var(--text-dark);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .donate-amount {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--christmas-green);
+      margin-bottom: 12px;
+    }
+
+    .donate-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+
+    .donate-card .btn {
+      width: 100%;
+    }
+
+    .donate-contact-note {
+      text-align: center;
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .donate-contact-note a {
+      color: #ffd670;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    /* ================= THANK YOU & PROOF FORM ================= */
+    .thanks-section {
+      background-color: var(--pure-white);
+      padding: 84px 0;
+    }
+
+    .thanks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 860px) {
+      .thanks-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    .thanks-story {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .gingerbread-feature {
+      width: 118px;
+      height: auto;
+      margin-bottom: 18px;
+    }
+
+    .thanks-story h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+      color: var(--christmas-green);
+      margin-bottom: 14px;
+    }
+
+    .thanks-story p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .form-card {
+      background-color: var(--pure-white);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .form-card h3 {
+      font-size: 1.45rem;
+      color: var(--christmas-green);
+      margin-bottom: 8px;
+    }
+
+    .form-card .form-sub {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      color: var(--text-dark);
+      background-color: var(--pure-white);
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--brand-purple);
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: var(--brand-purple-soft);
+      color: var(--brand-purple);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background-color: var(--christmas-green-dark);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .site-footer a {
+      color: #ffd670;
+      font-weight: 700;
+    }
+
+    /* ================= MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(13, 47, 31, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--pure-white);
+      width: 100%;
+      max-width: 580px;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .modal-status-badge.waiting {
+      background-color: var(--brand-purple-soft);
+      color: var(--brand-purple);
+    }
+
+    .modal-status-badge.done {
+      background-color: #fef3d6;
+      color: #9e6b05;
+    }
+
+    .modal-close {
+      background: #f2f5f3;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-title {
+      font-size: 1.75rem;
+      color: var(--christmas-green);
+      margin-bottom: 16px;
+    }
+
+    .letter-paper {
+      background-color: var(--pure-white);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .letter-body {
+      font-size: 1.08rem;
+      color: var(--text-dark);
+      white-space: pre-line;
+      margin-bottom: 16px;
+    }
+
+    .letter-sign {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--brand-purple);
+      text-align: right;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-light);
+      background-color: var(--pure-white);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    .nav-btn:hover {
+      border-color: var(--brand-purple);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <img id="asset-hero-globe" class="decor-asset hero-globe-left" alt="Glob de Crăciun" />
+    <img id="asset-hero-candy" class="decor-asset hero-candy-right" alt="Baston de zahăr" />
+
+    <div class="container">
+      <div class="hero-inner">
+        <div class="brand-tag">OPEN MINDS</div>
+        <div class="badge-pill">Daruri de Crăciun</div>
+        <h1>Scrisoare pentru Moșul</h1>
+        <p class="hero-lead">
+          La Conferința OPEN MINDS am strâns peste 100 de scrisori completate de copii pentru Moș Crăciun. Companiile participante au îndeplinit deja o mare parte dintre ele, iar în bradul nostru online se află ultimele 51 de scrisori: <strong><span id="stat-fulfilled">10</span> sunt deja îndeplinite</strong> și <strong><span id="stat-waiting">41</span> își așteaptă încă Moșul</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#scrisori" class="btn btn-purple">Descoperă scrisorile</a>
+          <a href="#sprijin" class="btn btn-white">Ajut eu</a>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-stats">
+            <span class="progress-main"><span id="bar-fulfilled">10</span> din <span id="bar-total">51</span> de scrisori îndeplinite</span>
+            <span class="progress-remaining"><span id="bar-waiting">41</span> așteaptă un Moș</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= LETTERS / 51 ORNAMENTS ================= -->
+  <section id="scrisori" class="letters-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Alege un glob și citește o scrisoare</h2>
+        <p>
+          Fiecare glob ascunde dorința unui copil. Textele sunt redate exact așa cum au fost scrise de copii, cu fiecare cuvânt așternut pe hârtie.
+        </p>
+        <span class="update-notice">Actualizăm lista o dată pe zi.</span>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" role="tablist" aria-label="Filtrează scrisorile">
+          <button class="filter-btn active" data-filter="all">Toate (<span id="count-all">51</span>)</button>
+          <button class="filter-btn" data-filter="disponibila">Își așteaptă Moșul (<span id="count-waiting">41</span>)</button>
+          <button class="filter-btn" data-filter="indeplinita">Îndeplinite (<span id="count-done">10</span>)</button>
+        </div>
+
+        <div class="legend-group">
+          <span class="legend-item">
+            <span class="legend-dot" style="background-color: var(--brand-purple);"></span>
+            Își așteaptă Moșul
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot" style="background-color: var(--christmas-gold);"></span>
+            Îndeplinită
+          </span>
+        </div>
+      </div>
+
+      <div id="ornaments-grid" class="ornaments-grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= DONATION SECTION ================= -->
+  <section id="sprijin" class="donate-section">
+    <div class="container">
+      <div class="donate-header-wrap">
+        <div class="donate-title-row">
+          <img id="asset-donate-globe" class="decor-asset donate-inline-icon" alt="Glob roșu" />
+          <h2>Împreună devenim Moșul lor</h2>
+        </div>
+        <p>
+          Cu ajutorul tău onorăm fiecare dintre scrisorile rămase. Tu alegi cum vrei să contribui, iar echipa OPEN MINDS se asigură că fiecare scrisoare este auzită și fiecare dar ajunge la copilul care l-a visat.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="donate-card">
+          <div>
+            <div class="donate-amount">50 de lei</div>
+            <p class="donate-desc">
+              Pui umărul la pregătirea pachetelor cu dulciuri, cărți, rechizite și surprize calde din scrisorile copiilor.
+            </p>
+          </div>
+          <a href="#" class="btn btn-purple js-donate-link" target="_blank" rel="noopener">Ajut eu</a>
+        </div>
+
+        <div class="donate-card">
+          <div>
+            <div class="donate-amount">100 de lei</div>
+            <p class="donate-desc">
+              Susții achiziția de hăinuțe groase de iarnă, ghete călduroase sau jocuri mult dorite de cei mici.
+            </p>
+          </div>
+          <a href="#" class="btn btn-purple js-donate-link" target="_blank" rel="noopener">Ajut eu</a>
+        </div>
+
+        <div class="donate-card">
+          <div>
+            <div class="donate-amount">Alegi tu suma</div>
+            <p class="donate-desc">
+              Contribuie cu orice sumă dorești direct pe pagina noastră de donații sau îndeplinește integral o scrisoare.
+            </p>
+          </div>
+          <a href="#" class="btn btn-purple js-donate-link" target="_blank" rel="noopener">Ajut eu</a>
+        </div>
+      </div>
+
+      <p class="donate-contact-note">
+        Ai o întrebare sau vrei să preiei mai multe scrisori din partea unei companii? Scrie-ne oricând la <a href="mailto:hey@open-minds.ro">hey@open-minds.ro</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= THANK YOU & OPTIONAL FORM ================= -->
+  <section id="multumim" class="thanks-section">
+    <div class="container">
+      <div class="thanks-grid">
+        <div class="thanks-story">
+          <img id="asset-thanks-ginger" class="decor-asset gingerbread-feature" alt="Omuleț de turtă dulce" />
+          <h2>Îți mulțumim că faci magia posibilă!</h2>
+          <p>
+            Fiecare gest de sprijin aduce bucurie reală în viața unui copil înainte de sărbători. Îți promitem că revenim cu dovada și cu vești din teren imediat ce darurile ajung în mâinile copiilor.
+          </p>
+          <p>
+            Dacă îți dorești să primești pe email fotografiile și povestea scrisorilor îndeplinite, ne poți lăsa datele tale alături. Este complet opțional, alegi exact cum preferi.
+          </p>
+        </div>
+
+        <div class="form-card">
+          <h3>Vrei să îți trimitem dovada?</h3>
+          <p class="form-sub">Lasă-ne numele și adresa ta de email dacă vrei să revenim către tine după ce Moșul ajunge la copii.</p>
+
+          <form id="proof-form">
+            <div class="form-group">
+              <label for="donor-name">Numele tău (opțional)</label>
+              <input type="text" id="donor-name" name="name" placeholder="Ex: Andreea Popescu" />
+            </div>
+            <div class="form-group">
+              <label for="donor-email">Adresa de email (opțional)</label>
+              <input type="email" id="donor-email" name="email" placeholder="nume@exemplu.ro" />
+            </div>
+            <button type="submit" class="btn btn-purple" style="width: 100%;">Trimite datele</button>
+            <div id="form-feedback" class="form-feedback">
+              Mulțumim din suflet! Am salvat datele tale și revenim cu vești și fotografii imediat ce darurile ajung la copii.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        OPEN MINDS • Daruri de Crăciun • Pentru orice întrebări ne găsești la <a href="mailto:hey@open-minds.ro">hey@open-minds.ro</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ================= LETTER MODAL ================= -->
+  <div id="letter-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <span id="modal-badge" class="modal-status-badge waiting">Își așteaptă Moșul</span>
+        <button id="modal-close" class="modal-close" aria-label="Închide scrisoarea">&times;</button>
+      </div>
+
+      <h3 id="modal-title" class="modal-title">Scrisoarea #1</h3>
+
+      <div class="letter-paper">
+        <div id="modal-body" class="letter-body"></div>
+        <div id="modal-sign" class="letter-sign"></div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-nav">
+          <button id="modal-prev" class="nav-btn" type="button">&larr; Anterioara</button>
+          <button id="modal-next" class="nav-btn" type="button">Următoarea &rarr;</button>
+        </div>
+        <a id="modal-donate-btn" href="#" class="btn btn-purple js-donate-link" target="_blank" rel="noopener">Ajut eu</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       CONFIGURARE RAPIDĂ PENTRU ECHIPA OPEN MINDS
+       ========================================================================= */
+    // 1. Link-ul către pagina voastră de donații:
+    const DONATION_PAGE_URL = "https://open-minds.ro/doneaza";
+
+    // 2. Link CSV publicat din Google Sheets (opțional).
+    // Coloane așteptate în Sheet: Numar, Semnatura, Varsta, Text, Status (disponibila sau indeplinita)
+    // Lasă "" cât timp folosești lista demonstrativă de mai jos.
+    const GOOGLE_SHEET_CSV_URL = "";
+
+    // 3. Link webhook / Google Apps Script pentru formularul de dovadă (opțional):
+    const FORM_SUBMIT_ENDPOINT = "";
+
+    /* =========================================================================
+       ÎNCĂRCARE AUTOMATĂ IMAGINI (.JPG) CU DECUPARE FUNDAL NEGRU + FALLBACK
+       ========================================================================= */
+    const ASSET_CANDIDATES = {
+      globe: ["Glob rosu.jpg", "Glob rosu_2.jpg"],
+      ginger: ["Turta dulce - Om.jpg", "Turta dulce - Om_2.jpg"],
+      candy: ["Baston de zahar.jpg", "Baston de zahar_2.jpg"]
+    };
+
+    function removeBlackBackground(img) {
+      const canvas = document.createElement("canvas");
+      const maxDim = 420;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
+      canvas.width = w;
+      canvas.height = h;
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+
+      const imageData = ctx.getImageData(0, 0, w, h);
+      const data = imageData.data;
+      const visited = new Uint8Array(w * h);
+      const isBg = new Uint8Array(w * h);
+      const queue = new Int32Array(w * h);
+      let head = 0;
+      let tail = 0;
+
+      function isDarkBgPixel(idx) {
+        const p = idx * 4;
+        const r = data[p];
+        const g = data[p + 1];
+        const b = data[p + 2];
+        return Math.max(r, g, b) < 30;
+      }
+
+      function pushIfBg(x, y) {
+        const idx = y * w + x;
+        if (!visited[idx] && isDarkBgPixel(idx)) {
+          visited[idx] = 1;
+          isBg[idx] = 1;
+          queue[tail++] = idx;
+        }
+      }
+
+      for (let x = 0; x < w; x++) {
+        pushIfBg(x, 0);
+        pushIfBg(x, h - 1);
+      }
+      for (let y = 0; y < h; y++) {
+        pushIfBg(0, y);
+        pushIfBg(w - 1, y);
+      }
+
+      while (head < tail) {
+        const curr = queue[head++];
+        const cx = curr % w;
+        const cy = (curr - cx) / w;
+        if (cx > 0) pushIfBg(cx - 1, cy);
+        if (cx < w - 1) pushIfBg(cx + 1, cy);
+        if (cy > 0) pushIfBg(cx, cy - 1);
+        if (cy < h - 1) pushIfBg(cx, cy + 1);
+      }
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const idx = y * w + x;
+          const p = idx * 4;
+          if (isBg[idx]) {
+            data[p + 3] = 0;
+          } else {
+            const touchesBg =
+              (x > 0 && isBg[idx - 1]) ||
+              (x < w - 1 && isBg[idx + 1]) ||
+              (y > 0 && isBg[idx - w]) ||
+              (y < h - 1 && isBg[idx + w]);
+
+            if (touchesBg) {
+              const maxCh = Math.max(data[p], data[p + 1], data[p + 2]);
+              const softAlpha = Math.min(255, Math.max(40, (maxCh - 12) * 4));
+              data[p + 3] = softAlpha;
+            }
+          }
+        }
+      }
+
+      ctx.putImageData(imageData, 0, 0);
+      return canvas.toDataURL("image/png");
+    }
+
+    function createFallbackAsset(type) {
+      const c = document.createElement("canvas");
+      c.width = 260;
+      c.height = 260;
+      const ctx = c.getContext("2d");
+
+      if (type === "globe") {
+        ctx.strokeStyle = "#d49b27";
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.arc(130, 34, 15, Math.PI, 0);
+        ctx.stroke();
+
+        ctx.fillStyle = "#e0aa3e";
+        ctx.fillRect(108, 34, 44, 24);
+
+        const grad = ctx.createRadialGradient(102, 108, 14, 130, 148, 92);
+        grad.addColorStop(0, "#ff6b6b");
+        grad.addColorStop(0.45, "#d62828");
+        grad.addColorStop(1, "#7a0d0d");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(130, 148, 88, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (type === "ginger") {
+        ctx.fillStyle = "#b5652a";
+        ctx.beginPath();
+        ctx.arc(115, 68, 42, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#b5652a";
+        ctx.lineWidth = 44;
+        ctx.beginPath();
+        ctx.moveTo(62, 132);
+        ctx.lineTo(190, 112);
+        ctx.moveTo(126, 110);
+        ctx.lineTo(138, 175);
+        ctx.moveTo(132, 168);
+        ctx.lineTo(108, 224);
+        ctx.moveTo(142, 168);
+        ctx.lineTo(186, 206);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(101, 68, 6, 0, Math.PI * 2);
+        ctx.arc(130, 65, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#48cae4";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(93, 55);
+        ctx.lineTo(107, 52);
+        ctx.moveTo(123, 50);
+        ctx.lineTo(138, 51);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#e63976";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.arc(118, 78, 14, 0.15, Math.PI - 0.15);
+        ctx.stroke();
+
+        ctx.fillStyle = "#b79ced";
+        ctx.beginPath();
+        ctx.arc(129, 125, 10, 0, Math.PI * 2);
+        ctx.arc(135, 152, 10, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (type === "candy") {
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineWidth = 40;
+        ctx.strokeStyle = "#b5652a";
+        ctx.beginPath();
+        ctx.arc(150, 88, 44, Math.PI * 1.05, Math.PI * 0.18, false);
+        ctx.lineTo(95, 222);
+        ctx.stroke();
+
+        ctx.lineWidth = 34;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        ctx.lineWidth = 34;
+        ctx.setLineDash([18, 18]);
+        ctx.strokeStyle = "#d90429";
+        ctx.stroke();
+        ctx.restore();
+      }
+      return c.toDataURL("image/png");
+    }
+
+    function loadSmartAsset(candidates, fallbackType, targetIds) {
+      let idx = 0;
+
+      function applySrc(dataUrl) {
+        targetIds.forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.src = dataUrl;
+        });
+      }
+
+      // Setăm fallback imediat ca pagina să nu aibă niciodată iconițe lipsă
+      applySrc(createFallbackAsset(fallbackType));
+
+      function tryNext() {
+        if (idx >= candidates.length) return;
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        const fileName = candidates[idx++];
+        img.onload = function() {
+          try {
+            const cleanPng = removeBlackBackground(img);
+            applySrc(cleanPng);
+          } catch (err) {
+            applySrc(fileName);
+          }
+        };
+        img.onerror = tryNext;
+        img.src = encodeURI(fileName);
+      }
+
+      tryNext();
+    }
+
+    /* =========================================================================
+       CELE 51 DE SCRISORI DEMONSTRATIVE (10 ÎNDEPLINITE + 41 DISPONIBILE)
+       ========================================================================= */
+    const DEMO_LETTERS = [
+      { numar: 1, semnatura: "Matei, 8 ani", status: "indeplinita", text: "Dragă Moș Crăciun,\nAnul acesta am învățat să citesc singur toată cartea cu povești. Mi-aș dori tare mult o pereche de ghete îmblănite și o minge de fotbal cu care să mă joc în curte cu fratele meu." },
+      { numar: 2, semnatura: "Sofia, 7 ani", status: "indeplinita", text: "Dragă Moșule,\nAm fost cuminte și am ajutat-o pe mama la bucătărie. Mi-ar plăcea o cutie mare de creioane colorate, o carte de colorat cu animale și o căciulă călduroasă mov." },
+      { numar: 3, semnatura: "Andrei, 10 ani", status: "indeplinita", text: "Dragă Moș Crăciun,\nÎmi place foarte mult matematica și vreau să devin inginer. Dacă poți, te rog să îmi aduci un joc de construit și un ghiozdan nou pentru școală." },
+      { numar: 4, semnatura: "Elena, 6 ani", status: "indeplinita", text: "Dragă Moșule,\nEu îți las lângă geam un biscuit și un pahar cu lapte. Îmi doresc o păpușă cu părul împletit și o pereche de mănuși pufoase." },
+      { numar: 5, semnatura: "David, 9 ani", status: "indeplinita", text: "Dragă Moș Crăciun,\nIarna la noi este foarte frig dimineața când merg la școală. Mi-aș dori o geacă groasă albastră și o carte cu dinozauri." },
+      { numar: 6, semnatura: "Maria, 11 ani", status: "indeplinita", text: "Dragă Moșule,\nMie îmi place mult să pictez. Mi-aș dori acuarele, pensule subțiri, blocuri de desen și câteva dulciuri pentru sora mea mai mică." },
+      { numar: 7, semnatura: "Rareș, 8 ani", status: "indeplinita", text: "Dragă Moș Crăciun,\nAm luat calificativul Foarte Bine la dictare. Îmi doresc o mașinuță de pompieri și un fular gros." },
+      { numar: 8, semnatura: "Daria, 9 ani", status: "indeplinita", text: "Dragă Moșule,\nNu îmi doresc multe lucruri, doar un trening călduros pentru orele de sport și o carte cu povești de iarnă." },
+      { numar: 9, semnatura: "Ștefan, 7 ani", status: "indeplinita", text: "Dragă Moș Crăciun,\nTe aștept cu mult drag. Mi-ar plăcea un puzzle cu trenulețe și o cutie cu bomboane de ciocolată." },
+      { numar: 10, semnatura: "Ioana, 10 ani", status: "indeplinita", text: "Dragă Moșule,\nAnul acesta am avut grijă de pisica noastră și am învățat bine. Mi-aș dori o enciclopedie despre stele și o bluză groasă." },
+      { numar: 11, semnatura: "Alexandru, 8 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nEu sunt Alex și sunt în clasa a doua. Mi-aș dori o pereche de ghete numărul 33 ca să nu îmi mai intre zăpada la picioare și o carte cu benzi desenate." },
+      { numar: 12, semnatura: "Bianca, 7 ani", status: "disponibila", text: "Dragă Moșule,\nAm desenat un brăduț pe marginea foii pentru tine. Mi-ar plăcea mult un ursuleț de pluș pe care să îl țin în brațe seara și carioci parfumate." },
+      { numar: 13, semnatura: "Gabriel, 11 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nÎmi place să joc șah la clubul școlii. Mi-aș dori o tablă de șah din lemn și un hanorac călduros mărimea 146." },
+      { numar: 14, semnatura: "Teodora, 6 ani", status: "disponibila", text: "Dragă Moșule,\nMama m-a ajutat să scriu literele mai grele. Vreau o trusă de doctor de jucărie ca să îi vindec pe toți din casă și portocale." },
+      { numar: 15, semnatura: "Cristian, 9 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nAm fost ascultător tot anul. Dacă mai ai loc în sanie, te rog să îmi aduci un set Lego mic și o căciulă cu ciucure." },
+      { numar: 16, semnatura: "Ana, 10 ani", status: "disponibila", text: "Dragă Moșule,\nÎmi doresc tare mult un jurnal cu cheiță în care să scriu poveștile mele, un stilou cu cerneală albastră și șosete groase de iarnă." },
+      { numar: 17, semnatura: "Vlad, 8 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nMie îmi plac rachetele și planetele. Mi-aș dori o lampă mică de veghe cu stele și un pulover călduros." },
+      { numar: 18, semnatura: "Gabriela, 12 ani", status: "disponibila", text: "Dragă Moșule,\nPentru acest Crăciun îmi doresc un rucsac rezistent pentru școală, un roman de aventuri și mănuși groase." },
+      { numar: 19, semnatura: "Luca, 7 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nPromit să mănânc toată supa și să îmi strâng jucăriile. Îmi doresc un camion de jucărie și creioane cerate." },
+      { numar: 20, semnatura: "Ilinca, 9 ani", status: "disponibila", text: "Dragă Moșule,\nÎmi place mult să împletesc brățări pentru prietenele mele. Mi-aș dori un set cu mărgele colorate și o geacă groasă de iarnă." },
+      { numar: 21, semnatura: "Mihai, 10 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nMi-aș dori o minge de baschet și adidași pentru sala de sport, pentru că ai mei au rămas mici." },
+      { numar: 22, semnatura: "Natalia, 6 ani", status: "disponibila", text: "Dragă Moșule,\nTe iubesc mult și abia aștept să ningă. Mi-aș dori o păpușă bebeluș și o pijama pufoasă cu steluțe." },
+      { numar: 23, semnatura: "Tudor, 11 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nÎmi plac experimentele științifice. Mi-ar plăcea o trusă mică de chimie pentru copii și un fular verde." },
+      { numar: 24, semnatura: "Miruna, 8 ani", status: "disponibila", text: "Dragă Moșule,\nAm învățat două colinde noi pentru serbare. Îmi doresc o rochiță groasă din tricot și o carte cu basme românești." },
+      { numar: 25, semnatura: "Bogdan, 9 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nMi-aș dori o sanie ușoară cu care să merg pe derdeluș cu vecinii mei și o pereche de bocanci călduroși." },
+      { numar: 26, semnatura: "Eva, 7 ani", status: "disponibila", text: "Dragă Moșule,\nÎmi plac foarte mult iepurașii. Mi-aș dori un iepuraș de pluș cu urechi lungi și plastilină colorată." },
+      { numar: 27, semnatura: "Robert, 12 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nAnul viitor am examene și citesc mult. Mi-ar prinde tare bine un dicționar, caiete studențești, un penar echipat și un hanorac." },
+      { numar: 28, semnatura: "Antonia, 8 ani", status: "disponibila", text: "Dragă Moșule,\nEu îmi doresc un joc de societate pe care să îl joc cu bunica în serile de iarnă și o păturică moale." },
+      { numar: 29, semnatura: "Dragoș, 10 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nMi-aș dori mănuși de portar pentru fotbal și o bluză groasă cu fermoar." },
+      { numar: 30, semnatura: "Sara, 6 ani", status: "disponibila", text: "Dragă Moșule,\nAm fost tare cuminte la grădiniță. Îmi doresc o bucătărie mică de jucărie și bomboane cu lapte." },
+      { numar: 31, semnatura: "Eduard, 9 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nÎmi place să construiesc avioane din hârtie și lemn. Mi-aș dori un aeromodel de asamblat și ghete de iarnă." },
+      { numar: 32, semnatura: "Cătălina, 11 ani", status: "disponibila", text: "Dragă Moșule,\nMi-aș dori o cutie cu acuarele guașe, pânze pentru pictură și o căciulă călduroasă albă." },
+      { numar: 33, semnatura: "Victor, 7 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nÎmi doresc un trenuleț care merge pe șine și o carte cu animale din junglă." },
+      { numar: 34, semnatura: "Diana, 10 ani", status: "disponibila", text: "Dragă Moșule,\nÎmi place mult muzica. Mi-ar plăcea o muzicuță sau un xilofon mic și o geacă groasă pentru iarnă." },
+      { numar: 35, semnatura: "Sebastian, 8 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nAm grijă în fiecare zi de cățelul din curte. Îmi doresc un puzzle cu 200 de piese și cizme îmblănite." },
+      { numar: 36, semnatura: "Larisa, 9 ani", status: "disponibila", text: "Dragă Moșule,\nMi-aș dori un penar cu două compartimente plin cu creioane, o carte cu ghicitori și un pulover roz." },
+      { numar: 37, semnatura: "Filip, 6 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nÎmi plac dinozaurii verzi. Vreau un dinozaur de jucărie și o pijama călduroasă." },
+      { numar: 38, semnatura: "Rebeca, 11 ani", status: "disponibila", text: "Dragă Moșule,\nPentru Crăciun îmi doresc o carte despre călătorii în jurul lumii și o pereche de ghete rezistente la zăpadă." },
+      { numar: 39, semnatura: "Horia, 10 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nÎmi place să desenez benzi desenate. Mi-ar plăcea un set de markere negre și colorate, caiete de schițe și mănuși." },
+      { numar: 40, semnatura: "Timeea, 7 ani", status: "disponibila", text: "Dragă Moșule,\nÎmi doresc o coardă de sărit, o păpușă mică și dulciuri pe care să le împart cu frățiorul meu." },
+      { numar: 41, semnatura: "Cosmin, 12 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nMi-aș dori un ceas de mână sport ca să nu întârzii niciodată la ore și o geacă groasă de iarnă." },
+      { numar: 42, semnatura: "Amalia, 8 ani", status: "disponibila", text: "Dragă Moșule,\nAm învățat să merg pe role vara trecută, iar acum iarna mi-aș dori un joc cu întrebări despre natură și un fular moale." },
+      { numar: 43, semnatura: "Denis, 9 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nÎmi doresc o mașinuță cu telecomandă și o pereche de pantaloni groși de trening." },
+      { numar: 44, semnatura: "Irina, 10 ani", status: "disponibila", text: "Dragă Moșule,\nMie îmi place să citesc seara înainte de culcare. Mi-aș dori două cărți de povești și papuci de casă călduroși." },
+      { numar: 45, semnatura: "Călin, 7 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nSă ai drum bun cu renii prin zăpadă! Îmi doresc cuburi de lemn pentru construit cetăți și ciocolată caldă." },
+      { numar
