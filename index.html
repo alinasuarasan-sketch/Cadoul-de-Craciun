@@ -168,7 +168,6 @@
       background-color: #f2f5f3;
     }
 
-    /* Progress Box */
     .progress-card {
       width: 100%;
       max-width: 580px;
@@ -217,7 +216,6 @@
       transition: width 0.5s ease;
     }
 
-    /* Decorative Floating Assets */
     .decor-asset {
       pointer-events: none;
       user-select: none;
@@ -299,7 +297,6 @@
       border-radius: var(--radius-pill);
     }
 
-    /* Filters & Legend */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -362,7 +359,6 @@
       display: inline-block;
     }
 
-    /* Ornaments Grid */
     .ornaments-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
@@ -820,8 +816,8 @@
 
   <!-- ================= HERO ================= -->
   <header class="hero">
-    <img id="asset-hero-globe" class="decor-asset hero-globe-left" alt="Glob de Crăciun" />
-    <img id="asset-hero-candy" class="decor-asset hero-candy-right" alt="Baston de zahăr" />
+    <img id="asset-hero-globe" src="./Glob%20rosu.png" class="decor-asset hero-globe-left" alt="" />
+    <img id="asset-hero-candy" src="./Baston%20de%20zahar.png" class="decor-asset hero-candy-right" alt="" />
 
     <div class="container">
       <div class="hero-inner">
@@ -889,7 +885,7 @@
     <div class="container">
       <div class="donate-header-wrap">
         <div class="donate-title-row">
-          <img id="asset-donate-globe" class="decor-asset donate-inline-icon" alt="Glob roșu" />
+          <img id="asset-donate-globe" src="./Glob%20rosu.png" class="decor-asset donate-inline-icon" alt="" />
           <h2>Împreună devenim Moșul lor</h2>
         </div>
         <p>
@@ -940,7 +936,7 @@
     <div class="container">
       <div class="thanks-grid">
         <div class="thanks-story">
-          <img id="asset-thanks-ginger" class="decor-asset gingerbread-feature" alt="Omuleț de turtă dulce" />
+          <img id="asset-thanks-ginger" src="./Turta%20dulce%20-%20Om.png" class="decor-asset gingerbread-feature" alt="" />
           <h2>Îți mulțumim că faci magia posibilă!</h2>
           <p>
             Fiecare gest de sprijin aduce bucurie reală în viața unui copil înainte de sărbători. Îți promitem că revenim cu dovada și cu vești din teren imediat ce darurile ajung în mâinile copiilor.
@@ -1008,27 +1004,14 @@
   </div>
 
   <script>
-    /* =========================================================================
-       CONFIGURARE RAPIDĂ PENTRU ECHIPA OPEN MINDS
-       ========================================================================= */
-    // 1. Link-ul către pagina voastră de donații:
     const DONATION_PAGE_URL = "https://open-minds.ro/doneaza";
-
-    // 2. Link CSV publicat din Google Sheets (opțional).
-    // Coloane așteptate în Sheet: Numar, Semnatura, Varsta, Text, Status (disponibila sau indeplinita)
-    // Lasă "" cât timp folosești lista demonstrativă de mai jos.
     const GOOGLE_SHEET_CSV_URL = "";
-
-    // 3. Link webhook / Google Apps Script pentru formularul de dovadă (opțional):
     const FORM_SUBMIT_ENDPOINT = "";
 
-    /* =========================================================================
-       ÎNCĂRCARE AUTOMATĂ IMAGINI (.JPG) CU DECUPARE FUNDAL NEGRU + FALLBACK
-       ========================================================================= */
     const ASSET_CANDIDATES = {
-      globe: ["Glob rosu.png", "Glob rosu.jpg", "Glob rosu_2.jpg"],
-      ginger: ["Turta dulce - Om.png", "Turta dulce - Om.jpg", "Turta dulce - Om_2.jpg"],
-      candy: ["Baston de zahar.png", "Baston de zahar.jpg", "Baston de zahar_2.jpg"]
+      globe: ["./Glob rosu.png", "./Glob rosu.jpg", "./Glob rosu_2.jpg"],
+      ginger: ["./Turta dulce - Om.png", "./Turta dulce - Om.jpg", "./Turta dulce - Om_2.jpg"],
+      candy: ["./Baston de zahar.png", "./Baston de zahar.jpg", "./Baston de zahar_2.jpg"]
     };
 
     function removeBlackBackground(img) {
@@ -1045,6 +1028,12 @@
 
       const imageData = ctx.getImageData(0, 0, w, h);
       const data = imageData.data;
+
+      // Dacă imaginea PNG are deja fundal transparent la colțuri, o lăsăm neatinsă
+      if (data[3] < 20) {
+        return canvas.toDataURL("image/png");
+      }
+
       const visited = new Uint8Array(w * h);
       const isBg = new Uint8Array(w * h);
       const queue = new Int32Array(w * h);
@@ -1053,10 +1042,7 @@
 
       function isDarkBgPixel(idx) {
         const p = idx * 4;
-        const r = data[p];
-        const g = data[p + 1];
-        const b = data[p + 2];
-        return Math.max(r, g, b) < 30;
+        return Math.max(data[p], data[p + 1], data[p + 2]) < 30;
       }
 
       function pushIfBg(x, y) {
@@ -1102,8 +1088,7 @@
 
             if (touchesBg) {
               const maxCh = Math.max(data[p], data[p + 1], data[p + 2]);
-              const softAlpha = Math.min(255, Math.max(40, (maxCh - 12) * 4));
-              data[p + 3] = softAlpha;
+              data[p + 3] = Math.min(255, Math.max(40, (maxCh - 12) * 4));
             }
           }
         }
@@ -1113,123 +1098,25 @@
       return canvas.toDataURL("image/png");
     }
 
-    function createFallbackAsset(type) {
-      const c = document.createElement("canvas");
-      c.width = 260;
-      c.height = 260;
-      const ctx = c.getContext("2d");
-
-      if (type === "globe") {
-        ctx.strokeStyle = "#d49b27";
-        ctx.lineWidth = 7;
-        ctx.beginPath();
-        ctx.arc(130, 34, 15, Math.PI, 0);
-        ctx.stroke();
-
-        ctx.fillStyle = "#e0aa3e";
-        ctx.fillRect(108, 34, 44, 24);
-
-        const grad = ctx.createRadialGradient(102, 108, 14, 130, 148, 92);
-        grad.addColorStop(0, "#ff6b6b");
-        grad.addColorStop(0.45, "#d62828");
-        grad.addColorStop(1, "#7a0d0d");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(130, 148, 88, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (type === "ginger") {
-        ctx.fillStyle = "#b5652a";
-        ctx.beginPath();
-        ctx.arc(115, 68, 42, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.lineCap = "round";
-        ctx.strokeStyle = "#b5652a";
-        ctx.lineWidth = 44;
-        ctx.beginPath();
-        ctx.moveTo(62, 132);
-        ctx.lineTo(190, 112);
-        ctx.moveTo(126, 110);
-        ctx.lineTo(138, 175);
-        ctx.moveTo(132, 168);
-        ctx.lineTo(108, 224);
-        ctx.moveTo(142, 168);
-        ctx.lineTo(186, 206);
-        ctx.stroke();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(101, 68, 6, 0, Math.PI * 2);
-        ctx.arc(130, 65, 6, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = "#48cae4";
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.moveTo(93, 55);
-        ctx.lineTo(107, 52);
-        ctx.moveTo(123, 50);
-        ctx.lineTo(138, 51);
-        ctx.stroke();
-
-        ctx.strokeStyle = "#e63976";
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.arc(118, 78, 14, 0.15, Math.PI - 0.15);
-        ctx.stroke();
-
-        ctx.fillStyle = "#b79ced";
-        ctx.beginPath();
-        ctx.arc(129, 125, 10, 0, Math.PI * 2);
-        ctx.arc(135, 152, 10, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (type === "candy") {
-        ctx.save();
-        ctx.lineCap = "round";
-        ctx.lineWidth = 40;
-        ctx.strokeStyle = "#b5652a";
-        ctx.beginPath();
-        ctx.arc(150, 88, 44, Math.PI * 1.05, Math.PI * 0.18, false);
-        ctx.lineTo(95, 222);
-        ctx.stroke();
-
-        ctx.lineWidth = 34;
-        ctx.strokeStyle = "#ffffff";
-        ctx.stroke();
-
-        ctx.lineWidth = 34;
-        ctx.setLineDash([18, 18]);
-        ctx.strokeStyle = "#d90429";
-        ctx.stroke();
-        ctx.restore();
-      }
-      return c.toDataURL("image/png");
-    }
-
-    function loadSmartAsset(candidates, fallbackType, targetIds) {
+    function loadSmartAsset(candidates, targetIds) {
       let idx = 0;
 
-      function applySrc(dataUrl) {
+      function applySrc(url) {
         targetIds.forEach(function(id) {
           const el = document.getElementById(id);
-          if (el) el.src = dataUrl;
+          if (el) el.src = url;
         });
       }
-
-      // Setăm fallback imediat ca pagina să nu aibă niciodată iconițe lipsă
-      applySrc(createFallbackAsset(fallbackType));
 
       function tryNext() {
         if (idx >= candidates.length) return;
         const img = new Image();
-        img.crossOrigin = "anonymous";
         const fileName = candidates[idx++];
         img.onload = function() {
           try {
-            const cleanPng = removeBlackBackground(img);
-            applySrc(cleanPng);
+            applySrc(removeBlackBackground(img));
           } catch (err) {
-            applySrc(fileName);
+            applySrc(encodeURI(fileName));
           }
         };
         img.onerror = tryNext;
@@ -1239,9 +1126,6 @@
       tryNext();
     }
 
-    /* =========================================================================
-       CELE 51 DE SCRISORI DEMONSTRATIVE (10 ÎNDEPLINITE + 41 DISPONIBILE)
-       ========================================================================= */
     const DEMO_LETTERS = [
       { numar: 1, semnatura: "Matei, 8 ani", status: "indeplinita", text: "Dragă Moș Crăciun,\nAnul acesta am învățat să citesc singur toată cartea cu povești. Mi-aș dori tare mult o pereche de ghete îmblănite și o minge de fotbal cu care să mă joc în curte cu fratele meu." },
       { numar: 2, semnatura: "Sofia, 7 ani", status: "indeplinita", text: "Dragă Moșule,\nAm fost cuminte și am ajutat-o pe mama la bucătărie. Mi-ar plăcea o cutie mare de creioane colorate, o carte de colorat cu animale și o căciulă călduroasă mov." },
@@ -1288,4 +1172,270 @@
       { numar: 43, semnatura: "Denis, 9 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nÎmi doresc o mașinuță cu telecomandă și o pereche de pantaloni groși de trening." },
       { numar: 44, semnatura: "Irina, 10 ani", status: "disponibila", text: "Dragă Moșule,\nMie îmi place să citesc seara înainte de culcare. Mi-aș dori două cărți de povești și papuci de casă călduroși." },
       { numar: 45, semnatura: "Călin, 7 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nSă ai drum bun cu renii prin zăpadă! Îmi doresc cuburi de lemn pentru construit cetăți și ciocolată caldă." },
-      { numar
+      { numar: 46, semnatura: "Sonia, 11 ani", status: "disponibila", text: "Dragă Moșule,\nMi-aș dori un set de badminton pentru primăvară și o bluză groasă din lână sau polar pentru iarna asta." },
+      { numar: 47, semnatura: "Octavian, 8 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nÎmi place geografia și mă uit mereu pe hartă la școală. Mi-aș dori un glob pământesc mic și o căciulă groasă." },
+      { numar: 48, semnatura: "Delia, 6 ani", status: "disponibila", text: "Dragă Moșule,\nÎmi doresc o cărticică cu abțibilduri cu animale și o pereche de cizmulițe roșii." },
+      { numar: 49, semnatura: "Răzvan, 10 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nAm ajutat la curățenie și la lemne. Mi-aș dori o lanternă frontală pentru citit și drumeții și o geacă îmblănită." },
+      { numar: 50, semnatura: "Clara, 9 ani", status: "disponibila", text: "Dragă Moșule,\nÎmi place să fac prăjituri cu bunica. Mi-aș dori forme de turtă dulce, un șorțuleț colorat și mănuși călduroase." },
+      { numar: 51, semnatura: "Petru, 8 ani", status: "disponibila", text: "Dragă Moș Crăciun,\nÎți mulțumesc că nu uiți de niciun copil. Mi-aș dori o carte cu povești despre curaj, un fular și o cutie cu creioane." }
+    ];
+
+    let allLetters = DEMO_LETTERS.slice();
+    let currentFilter = "all";
+    let activeLetterIndex = 0;
+
+    function normalizeStatus(raw) {
+      const val = (raw || "").toString().trim().toLowerCase();
+      if (val.indexOf("indeplinit") !== -1 || val.indexOf("îndeplinit") !== -1 || val.indexOf("onorat") !== -1 || val === "da") {
+        return "indeplinita";
+      }
+      return "disponibila";
+    }
+
+    function parseCSV(csvText) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i];
+        const next = csvText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field);
+            field = "";
+          } else if (ch === "\n" || (ch === "\r" && next === "\n")) {
+            if (ch === "\r") i++;
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    async function loadLettersFromSheet() {
+      if (!GOOGLE_SHEET_CSV_URL) return;
+      try {
+        const res = await fetch(GOOGLE_SHEET_CSV_URL);
+        if (!res.ok) return;
+        const text = await res.text();
+        const rows = parseCSV(text);
+        if (rows.length < 2) return;
+
+        const headers = rows[0].map(function(h) { return h.trim().toLowerCase(); });
+        const idxNum = headers.findIndex(function(h) { return h.indexOf("num") !== -1 || h === "id"; });
+        const idxSign = headers.findIndex(function(h) { return h.indexOf("semn") !== -1 || h.indexOf("nume") !== -1; });
+        const idxAge = headers.findIndex(function(h) { return h.indexOf("varst") !== -1 || h.indexOf("vârst") !== -1; });
+        const idxText = headers.findIndex(function(h) { return h.indexOf("text") !== -1 || h.indexOf("scris") !== -1; });
+        const idxStatus = headers.findIndex(function(h) { return h.indexOf("stat") !== -1; });
+
+        const parsed = [];
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          const body = idxText !== -1 ? (cols[idxText] || "").trim() : "";
+          if (!body) continue;
+
+          const num = idxNum !== -1 && cols[idxNum] ? parseInt(cols[idxNum], 10) || parsed.length + 1 : parsed.length + 1;
+          let sign = idxSign !== -1 ? (cols[idxSign] || "").trim() : "Copil";
+          const age = idxAge !== -1 ? (cols[idxAge] || "").trim() : "";
+          if (age && sign.indexOf(age) === -1) {
+            sign = sign + ", " + age;
+          }
+          const st = idxStatus !== -1 ? normalizeStatus(cols[idxStatus]) : "disponibila";
+
+          parsed.push({ numar: num, semnatura: sign, text: body, status: st });
+        }
+
+        if (parsed.length > 0) {
+          allLetters = parsed;
+          updateStatsAndRender();
+        }
+      } catch (e) {
+        console.warn("Folosim scrisorile locale demonstrative.", e);
+      }
+    }
+
+    function getFilteredLetters() {
+      if (currentFilter === "all") return allLetters;
+      return allLetters.filter(function(item) { return item.status === currentFilter; });
+    }
+
+    function updateStatsAndRender() {
+      const total = allLetters.length;
+      const done = allLetters.filter(function(l) { return l.status === "indeplinita"; }).length;
+      const waiting = total - done;
+      const pct = total > 0 ? ((done / total) * 100).toFixed(1) : 0;
+
+      document.getElementById("stat-fulfilled").textContent = done;
+      document.getElementById("stat-waiting").textContent = waiting;
+      document.getElementById("bar-fulfilled").textContent = done;
+      document.getElementById("bar-total").textContent = total;
+      document.getElementById("bar-waiting").textContent = waiting;
+      document.getElementById("progress-fill").style.width = pct + "%";
+
+      document.getElementById("count-all").textContent = total;
+      document.getElementById("count-waiting").textContent = waiting;
+      document.getElementById("count-done").textContent = done;
+
+      renderOrnaments();
+    }
+
+    function renderOrnaments() {
+      const grid = document.getElementById("ornaments-grid");
+      grid.innerHTML = "";
+      const list = getFilteredLetters();
+      const palette = ["color-purple", "color-red", "color-green"];
+
+      list.forEach(function(letter) {
+        const isDone = letter.status === "indeplinita";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ornament-btn" + (isDone ? " is-fulfilled" : "");
+        btn.setAttribute("aria-label", "Citește scrisoarea numărul " + letter.numar);
+
+        const colorClass = isDone ? "fulfilled" : palette[(letter.numar - 1) % palette.length];
+
+        btn.innerHTML =
+          '<span class="ornament-ring"></span>' +
+          '<span class="ornament-cap"></span>' +
+          '<span class="ornament-ball ' + colorClass + '">' +
+            '<span>#' + letter.numar + '</span>' +
+            (isDone ? '<span class="ornament-star" aria-hidden="true">&#9733;</span>' : '') +
+          '</span>' +
+          '<span class="ornament-status-label">' + (isDone ? 'Îndeplinită' : 'Citește') + '</span>';
+
+        btn.addEventListener("click", function() {
+          const fullIdx = allLetters.findIndex(function(x) { return x.numar === letter.numar; });
+          openLetterModal(fullIdx !== -1 ? fullIdx : 0);
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    const modalEl = document.getElementById("letter-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+    const modalSign = document.getElementById("modal-sign");
+    const modalBadge = document.getElementById("modal-badge");
+    const modalDonateBtn = document.getElementById("modal-donate-btn");
+
+    function populateModal(index) {
+      const item = allLetters[index];
+      if (!item) return;
+      activeLetterIndex = index;
+
+      modalTitle.textContent = "Scrisoarea #" + item.numar;
+      modalBody.textContent = item.text;
+      modalSign.textContent = item.semnatura;
+
+      if (item.status === "indeplinita") {
+        modalBadge.className = "modal-status-badge done";
+        modalBadge.textContent = "★ Îndeplinită";
+        modalDonateBtn.textContent = "Ajut la celelalte scrisori";
+      } else {
+        modalBadge.className = "modal-status-badge waiting";
+        modalBadge.textContent = "Își așteaptă Moșul";
+        modalDonateBtn.textContent = "Ajut eu";
+      }
+    }
+
+    function openLetterModal(index) {
+      populateModal(index);
+      modalEl.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLetterModal() {
+      modalEl.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("modal-close").addEventListener("click", closeLetterModal);
+    modalEl.addEventListener("click", function(e) {
+      if (e.target === modalEl) closeLetterModal();
+    });
+
+    document.getElementById("modal-prev").addEventListener("click", function() {
+      const nextIdx = (activeLetterIndex - 1 + allLetters.length) % allLetters.length;
+      populateModal(nextIdx);
+    });
+
+    document.getElementById("modal-next").addEventListener("click", function() {
+      const nextIdx = (activeLetterIndex + 1) % allLetters.length;
+      populateModal(nextIdx);
+    });
+
+    document.addEventListener("keydown", function(e) {
+      if (!modalEl.classList.contains("open")) return;
+      if (e.key === "Escape") closeLetterModal();
+      if (e.key === "ArrowLeft") document.getElementById("modal-prev").click();
+      if (e.key === "ArrowRight") document.getElementById("modal-next").click();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll(".filter-btn").forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter");
+        renderOrnaments();
+      });
+    });
+
+    document.querySelectorAll(".js-donate-link").forEach(function(link) {
+      link.href = DONATION_PAGE_URL;
+    });
+
+    document.getElementById("proof-form").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("donor-name").value.trim();
+      const emailVal = document.getElementById("donor-email").value.trim();
+      const feedback = document.getElementById("form-feedback");
+
+      if (FORM_SUBMIT_ENDPOINT && (nameVal || emailVal)) {
+        try {
+          await fetch(FORM_SUBMIT_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: nameVal, email: emailVal, timestamp: new Date().toISOString() })
+          });
+        } catch (err) {
+          console.warn("Eroare la trimiterea formularului:", err);
+        }
+      }
+
+      feedback.style.display = "block";
+      e.target.reset();
+    });
+
+    loadSmartAsset(ASSET_CANDIDATES.globe, ["asset-hero-globe", "asset-donate-globe"]);
+    loadSmartAsset(ASSET_CANDIDATES.candy, ["asset-hero-candy"]);
+    loadSmartAsset(ASSET_CANDIDATES.ginger, ["asset-thanks-ginger"]);
+
+    updateStatsAndRender();
+    loadLettersFromSheet();
+  </script>
+</body>
+</html>
